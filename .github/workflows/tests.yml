@@ -1,0 +1,66 @@
+# Builds and tests the whole app on Windows, then runs it and sends it reports, as the README describes.
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build and test the pages
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Build and test the back end
+        working-directory: backend
+        run: .\mvnw.cmd --batch-mode package
+
+      - name: Test the collector in PowerShell 7
+        run: &pester |
+          if (-not (Get-Module Pester -ListAvailable | Where-Object { $_.Version.Major -ge 5 })) {
+            Install-Module Pester -MinimumVersion 5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+          Import-Module Pester -MinimumVersion 5.0
+          Invoke-Pester .\collector\tests -CI
+
+      - name: Test the collector in Windows PowerShell 5.1
+        shell: powershell
+        run: *pester
+
+      - name: Run the app and send it reports
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:INVENTORY_API_KEY = [guid]::NewGuid().ToString()
+          Start-Process java '-jar', 'target\device-inventory-1.0.0.jar' -WorkingDirectory backend
+          foreach ($try in 1..30) {
+            Start-Sleep 2
+            try { Invoke-RestMethod http://localhost:8080/api/devices | Out-Null; break }
+            catch { if ($try -eq 30) { throw 'The app did not start.' } }
+          }
+          .\collector\Send-SampleDevices.ps1
+          .\collector\Send-DeviceReport.ps1
+          $devices = Invoke-RestMethod http://localhost:8080/api/devices
+          if ($devices.Count -ne 15) { throw "Expected 14 samples and this PC, found $($devices.Count)." }
