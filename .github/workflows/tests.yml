@@ -64,3 +64,5 @@ jobs:
           .\collector\Send-DeviceReport.ps1
           $devices = Invoke-RestMethod http://localhost:8080/api/devices
           if ($devices.Count -ne 15) { throw "Expected 14 samples and this PC, found $($devices.Count)." }
+          $picture = Invoke-WebRequest http://localhost:8080/devices/laptop-first-480.webp -UseBasicParsing
+          if ($picture.Headers['Content-Type'] -ne 'image/webp') { throw 'The pictures are not served.' }

@@ -28,7 +28,12 @@
                     [attr.aria-label]="summary(d)"
                     [title]="summary(d)"
                   >
-                    <app-device-picture [device]="d" />
+                    <app-device-picture
+                      [device]="d"
+                      [sizes]="
+                        tray.urgency === 'first' ? '(max-width: 44rem) 45vw, 20rem' : '10rem'
+                      "
+                    />
                     <span>{{ d.computerName }}</span>
                   </a>
                 </li>

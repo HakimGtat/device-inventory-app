@@ -1,50 +1,32 @@
 :host {
+  position: relative;
   display: block;
 }
+img,
 svg {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
-  --screen: var(--mat);
-  --mark: #fff;
 }
-.urgency-first {
-  --screen: var(--first);
+svg {
+  position: absolute;
+  inset: 0;
 }
-.urgency-next {
-  --screen: var(--next);
-  --mark: var(--ink);
+text {
+  font-size: 38px;
+  font-weight: 700;
+  fill: #fff;
 }
-.case {
-  fill: #dce5f4;
-}
-.case-dark {
+.next text {
   fill: var(--ink);
 }
-.keys,
-.stand {
-  fill: #a9b9d6;
+.asleep text {
+  fill: #c3cee4;
 }
-.screen {
-  fill: var(--screen);
-}
-.count {
-  font-size: 40px;
-  font-weight: 700;
-  fill: var(--mark);
-}
-.check {
+path {
   fill: none;
-  stroke: var(--mark);
-  stroke-width: 5;
+  stroke: #fff;
+  stroke-width: 5.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-/* No report lately: the screen is off. */
-.asleep .screen {
-  fill: #35415f;
-}
-.asleep .count {
-  fill: #fff;
 }

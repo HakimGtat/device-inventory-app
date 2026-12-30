@@ -7,7 +7,7 @@
   <section class="mat">
     <a class="back" routerLink="/">All devices</a>
     <div class="intro">
-      <app-device-picture [device]="d.summary" />
+      <app-device-picture [device]="d.summary" sizes="(max-width: 44rem) 90vw, 32rem" />
       <div>
         <h1>{{ d.summary.computerName }}</h1>
         <p>
