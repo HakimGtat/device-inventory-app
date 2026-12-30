@@ -1,0 +1,92 @@
+<p><a routerLink="/">All devices</a></p>
+
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (device(); as d) {
+  <h1>{{ d.summary.computerName }}</h1>
+
+  @if (d.summary.issues.length) {
+    <h2>Needs attention</h2>
+    <ul>
+      @for (i of d.summary.issues; track i.code) {
+        <li>{{ i.text }}</li>
+      }
+    </ul>
+  }
+
+  <h2>Hardware and Windows</h2>
+  <dl>
+    <div>
+      <dt>Model</dt>
+      <dd>{{ d.summary.manufacturer }} {{ d.summary.model }}</dd>
+    </div>
+    <div>
+      <dt>Serial number</dt>
+      <dd>{{ d.summary.serialNumber }}</dd>
+    </div>
+    <div>
+      <dt>Processor</dt>
+      <dd>{{ d.processor }}</dd>
+    </div>
+    <div>
+      <dt>Memory</dt>
+      <dd>{{ d.memoryGb }} GB</dd>
+    </div>
+    <div>
+      <dt>Disk</dt>
+      <dd>{{ d.diskFreeGb }} GB free of {{ d.diskTotalGb }} GB</dd>
+    </div>
+    <div>
+      <dt>Firmware date</dt>
+      <dd>{{ d.firmwareDate ?? 'Not reported' }}</dd>
+    </div>
+    <div>
+      <dt>Windows</dt>
+      <dd>{{ d.summary.windows }}, build {{ d.windowsBuild }}</dd>
+    </div>
+    <div>
+      <dt>Updates until</dt>
+      <dd>{{ d.summary.supportEnds ?? 'Unknown' }}</dd>
+    </div>
+    <div>
+      <dt>Last seen</dt>
+      <dd>{{ d.summary.lastSeen | date: 'yyyy-MM-dd HH:mm' }}</dd>
+    </div>
+  </dl>
+
+  <h2>Security checks</h2>
+  @if (d.summary.baseline; as b) {
+    <p>
+      Checked {{ b.checkedAt | date: 'yyyy-MM-dd HH:mm' }}. Requirement numbers refer to the federal
+      endpoint standard.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Result</th>
+            <th>Check</th>
+            <th>Requirement</th>
+            <th>What was found</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of d.checks; track c.id) {
+            <tr>
+              <td>
+                <span class="result" [class]="c.result">{{ resultNames[c.result] }}</span>
+              </td>
+              <td>{{ c.title }}</td>
+              <td>{{ c.requirement }}</td>
+              <td>{{ c.found }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>The Windows baseline checker has not reported on this device.</p>
+  }
+} @else {
+  <p>Loading device…</p>
+}
