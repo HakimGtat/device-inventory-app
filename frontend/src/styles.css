@@ -1,14 +1,18 @@
+/* The look comes from a repair bench: a blue anti-static mat with trays.
+   Red and amber are only used for problems. */
 :root {
-  --ink: #1d2733;
-  --muted: #566372;
-  --line: #d5dbe1;
-  --page: #f6f8f9;
-  --accent: #14566b;
-  --bad: #a3231f;
-  --bad-soft: #fbe9e7;
-  --warn: #6f4a00;
-  --warn-soft: #fbf0d6;
-  --good: #1c6340;
+  color-scheme: light;
+  --mat: #1f55b5;
+  --mat-deep: #19479b;
+  --mat-text: #cfdef8;
+  --ink: #131c30;
+  --soft: #4b5a75;
+  --page: #f4f7fc;
+  --line: #d3ddec;
+  --first: #cf2338;
+  --first-text: #ad1429;
+  --next: #ffbd2e;
+  --edge: clamp(1.25rem, 5vw, 4.5rem);
 }
 * {
   box-sizing: border-box;
@@ -18,151 +22,72 @@ body {
   background: var(--page);
   color: var(--ink);
   font:
-    16px/1.5 'Segoe UI',
+    1rem/1.5 'Archivo Variable',
     system-ui,
     sans-serif;
-}
-header {
-  background: var(--accent);
-  padding: 0.9rem 1.5rem;
-}
-header a {
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-main {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1.5rem;
-}
-h1 {
-  font-size: 1.75rem;
-  line-height: 1.2;
-  margin: 0.5rem 0 1.25rem;
-}
-h2 {
-  font-size: 1.15rem;
-  margin: 2rem 0 0.5rem;
+  font-variant-numeric: tabular-nums;
 }
 a {
-  color: var(--accent);
+  color: var(--mat);
 }
 :focus-visible {
-  outline: 3px solid #e09f1f;
-  outline-offset: 2px;
-}
-small {
-  display: block;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-.muted {
-  color: var(--muted);
-}
-.nowrap {
-  white-space: nowrap;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: end;
-  margin-bottom: 1rem;
-}
-.filters label {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.filters input,
-.filters select {
-  display: block;
-  width: 19rem;
-  height: 2.6rem;
-  max-width: 100%;
-  margin-top: 0.25rem;
-  padding: 0.5rem 0.6rem;
-  font: inherit;
-  font-weight: 400;
-  color: inherit;
-  background: #fff;
-  border: 1px solid #8794a1;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
   border-radius: 4px;
+  box-shadow: 0 0 0 3px #fff;
 }
-.count {
-  margin: 0 0 0.55rem;
-  color: var(--muted);
+h1 {
+  margin: 0;
+  font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
-
-.table-scroll {
-  overflow-x: auto;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+.top {
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--edge);
+}
+.top a {
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+.mat {
+  padding: 1rem var(--edge) clamp(2rem, 4vw, 3rem);
+}
+.top,
+.mat {
+  color: #fff;
+  background: var(--mat);
+}
+.notice {
+  max-width: 44rem;
+  margin: 0;
+  padding: 3rem var(--edge);
 }
 table {
   width: 100%;
-  min-width: 46rem;
   border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-th,
-td {
-  padding: 0.65rem 0.9rem;
-  text-align: left;
-  vertical-align: top;
 }
 th {
-  font-size: 0.85rem;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line);
+  padding: 0 1.5rem 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--soft);
 }
-tbody tr + tr td {
+td {
+  padding: 1rem 1.5rem 1rem 0;
+  vertical-align: top;
   border-top: 1px solid var(--line);
 }
-td a {
-  font-weight: 600;
-}
-
-.issue {
-  display: block;
-  width: fit-content;
-  margin: 0 0 0.25rem;
-  padding: 0.1rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.875rem;
-  color: var(--warn);
-  background: var(--warn-soft);
-}
-.issue.serious {
-  color: var(--bad);
-  background: var(--bad-soft);
-}
-.result {
-  font-weight: 600;
-}
-.result.pass {
-  color: var(--good);
-}
-.result.fail {
-  color: var(--bad);
-}
-.result.unknown {
-  color: var(--warn);
-}
-
-dl {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 0.9rem 1.5rem;
-  margin: 0;
-}
-dt {
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-dd {
-  margin: 0;
-  overflow-wrap: anywhere;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

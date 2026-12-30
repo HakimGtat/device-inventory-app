@@ -1,0 +1,17 @@
+<img
+  [src]="file() + '-480.webp'"
+  [srcset]="file() + '-480.webp 480w, ' + file() + '-1200.webp 1200w'"
+  [sizes]="sizes()"
+  width="1200"
+  height="900"
+  alt=""
+/>
+<svg viewBox="0 0 160 120" [class]="state()">
+  <g [attr.transform]="screen()">
+    @if (count()) {
+      <text x="50" y="40" text-anchor="middle">{{ count() }}</text>
+    } @else {
+      <path d="M36 28 46 38 65 17" />
+    }
+  </g>
+</svg>

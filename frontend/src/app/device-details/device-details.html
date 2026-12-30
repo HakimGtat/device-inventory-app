@@ -1,92 +1,131 @@
-<p><a routerLink="/">All devices</a></p>
-
 @if (error()) {
-  <p role="alert">{{ error() }}</p>
+  <div class="notice">
+    <p role="alert">{{ error() }}</p>
+    <p><a routerLink="/">All devices</a></p>
+  </div>
 } @else if (device(); as d) {
-  <h1>{{ d.summary.computerName }}</h1>
-
-  @if (d.summary.issues.length) {
-    <h2>Needs attention</h2>
-    <ul>
-      @for (i of d.summary.issues; track i.code) {
-        <li>{{ i.text }}</li>
-      }
-    </ul>
-  }
-
-  <h2>Hardware and Windows</h2>
-  <dl>
-    <div>
-      <dt>Model</dt>
-      <dd>{{ d.summary.manufacturer }} {{ d.summary.model }}</dd>
-    </div>
-    <div>
-      <dt>Serial number</dt>
-      <dd>{{ d.summary.serialNumber }}</dd>
-    </div>
-    <div>
-      <dt>Processor</dt>
-      <dd>{{ d.processor }}</dd>
-    </div>
-    <div>
-      <dt>Memory</dt>
-      <dd>{{ d.memoryGb }} GB</dd>
-    </div>
-    <div>
-      <dt>Disk</dt>
-      <dd>{{ d.diskFreeGb }} GB free of {{ d.diskTotalGb }} GB</dd>
-    </div>
-    <div>
-      <dt>Firmware date</dt>
-      <dd>{{ d.firmwareDate ?? 'Not reported' }}</dd>
-    </div>
-    <div>
-      <dt>Windows</dt>
-      <dd>{{ d.summary.windows }}, build {{ d.windowsBuild }}</dd>
-    </div>
-    <div>
-      <dt>Updates until</dt>
-      <dd>{{ d.summary.supportEnds ?? 'Unknown' }}</dd>
-    </div>
-    <div>
-      <dt>Last seen</dt>
-      <dd>{{ d.summary.lastSeen | date: 'yyyy-MM-dd HH:mm' }}</dd>
-    </div>
-  </dl>
-
-  <h2>Security checks</h2>
-  @if (d.summary.baseline; as b) {
-    <p>
-      Checked {{ b.checkedAt | date: 'yyyy-MM-dd HH:mm' }}. Requirement numbers refer to the federal
-      endpoint standard.
-    </p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Result</th>
-            <th>Check</th>
-            <th>Requirement</th>
-            <th>What was found</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (c of d.checks; track c.id) {
-            <tr>
-              <td>
-                <span class="result" [class]="c.result">{{ resultNames[c.result] }}</span>
-              </td>
-              <td>{{ c.title }}</td>
-              <td>{{ c.requirement }}</td>
-              <td>{{ c.found }}</td>
-            </tr>
+  <section class="mat">
+    <a class="back" routerLink="/">All devices</a>
+    <div class="intro">
+      <app-device-picture [device]="d.summary" sizes="(max-width: 44rem) 90vw, 32rem" />
+      <div>
+        <h1>{{ d.summary.computerName }}</h1>
+        <p>
+          {{ d.summary.manufacturer }} {{ d.summary.model }}, last seen
+          {{ d.summary.lastSeen | date: 'yyyy-MM-dd' }}
+        </p>
+        <ul>
+          @for (i of d.summary.issues; track i.code) {
+            <li [class.serious]="isSerious(i)">{{ i.text }}</li>
+          } @empty {
+            <li class="fine">No problems found</li>
           }
-        </tbody>
-      </table>
+        </ul>
+      </div>
     </div>
-  } @else {
-    <p>The Windows baseline checker has not reported on this device.</p>
-  }
+  </section>
+
+  <div class="body">
+    <section class="checks">
+      <h2>Security checks</h2>
+      @if (d.summary.baseline; as b) {
+        <p>
+          {{ b.passed }} of {{ b.passed + b.failed + b.unknown }} passed on
+          {{ b.checkedAt | date: 'yyyy-MM-dd' }}. Rule numbers come from the federal endpoint
+          standard.
+        </p>
+        <ng-template #list let-checks>
+          <ul>
+            @for (c of checks; track c.id) {
+              <li [class]="c.result">
+                <strong>{{ resultNames[c.result] }}</strong>
+                <div>
+                  <h3>{{ c.title }}</h3>
+                  <p>{{ c.found }}</p>
+                </div>
+                @if (c.requirement) {
+                  <span>Rule {{ c.requirement }}</span>
+                }
+              </li>
+            }
+          </ul>
+        </ng-template>
+        <ng-container
+          [ngTemplateOutlet]="list"
+          [ngTemplateOutletContext]="{ $implicit: openChecks() }"
+        />
+        @if (passedChecks().length) {
+          <details>
+            <summary>{{ passedChecks().length }} passed</summary>
+            <ng-container
+              [ngTemplateOutlet]="list"
+              [ngTemplateOutletContext]="{ $implicit: passedChecks() }"
+            />
+          </details>
+        }
+      } @else {
+        <p>The Windows baseline checker has not reported on this device.</p>
+      }
+    </section>
+
+    <div>
+      <section>
+        <h2>Windows updates</h2>
+        @if (ruler(); as r) {
+          <p>{{ r.text }}</p>
+          <div class="ruler" [class.over]="r.end < r.today" aria-hidden="true">
+            <div class="track"><div [style.width.%]="r.end"></div></div>
+            <div class="today" [style.left.%]="r.today"></div>
+            <span [style.left.%]="r.today">Today</span>
+          </div>
+        } @else {
+          <p>Support date unknown</p>
+        }
+      </section>
+
+      <section>
+        <h2>Disk space</h2>
+        <p>{{ d.diskFreeGb }} GB free of {{ d.diskTotalGb }} GB</p>
+        <div class="track" [class.over]="lowDisk()" aria-hidden="true">
+          <div [style.width.%]="100 - (d.diskFreeGb / d.diskTotalGb) * 100"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Specifications</h2>
+        <dl>
+          <div>
+            <dt>Windows</dt>
+            <dd>{{ d.summary.windows }}</dd>
+          </div>
+          <div>
+            <dt>Build</dt>
+            <dd>{{ d.windowsBuild }}</dd>
+          </div>
+          <div>
+            <dt>Updates until</dt>
+            <dd>{{ d.summary.supportEnds ?? 'Unknown' }}</dd>
+          </div>
+          <div>
+            <dt>Serial number</dt>
+            <dd>{{ d.summary.serialNumber }}</dd>
+          </div>
+          <div>
+            <dt>Processor</dt>
+            <dd>{{ d.processor }}</dd>
+          </div>
+          <div>
+            <dt>Memory</dt>
+            <dd>{{ d.memoryGb }} GB</dd>
+          </div>
+          <div>
+            <dt>Firmware date</dt>
+            <dd>{{ d.firmwareDate ?? 'Not reported' }}</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </div>
 } @else {
-  <p>Loading device…</p>
+  <p class="notice">Loading device…</p>
 }

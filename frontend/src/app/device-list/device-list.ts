@@ -1,15 +1,22 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DeviceRow, ISSUE_NAMES } from '../device';
+import { DeviceRow, isSerious, ISSUE_NAMES, urgency } from '../device';
 import { DeviceApi } from '../device-api';
+import { DevicePicture } from '../device-picture/device-picture';
 
 @Component({
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, DevicePicture, RouterLink],
   selector: 'app-device-list',
   templateUrl: './device-list.html',
+  styleUrl: './device-list.css',
 })
 export class DeviceListPage {
+  /** A large fleet would fill the bench, so each tray shows its worst devices and counts the rest. */
+  private static readonly TRAY_LIMIT = 12;
+
+  protected readonly isSerious = isSerious;
+
   // Signals hold what can change. The page redraws the parts that read them.
   protected readonly devices = signal<DeviceRow[] | null>(null);
   protected readonly error = signal(false);
@@ -43,6 +50,31 @@ export class DeviceListPage {
           .includes(words),
     );
   });
+
+  /** The bench on top of the page: the devices in the list, sorted into trays, worst first. */
+  protected readonly trays = computed(() =>
+    (
+      [
+        { urgency: 'first', name: 'Fix first' },
+        { urgency: 'next', name: 'Look into' },
+        { urgency: 'none', name: 'No problems found' },
+      ] as const
+    ).map((tray) => {
+      const devices = this.shown()
+        .filter((d) => urgency(d) === tray.urgency)
+        .sort((a, b) => b.issues.length - a.issues.length);
+      return {
+        ...tray,
+        total: devices.length,
+        devices: devices.slice(0, DeviceListPage.TRAY_LIMIT),
+      };
+    }),
+  );
+
+  /** What a screen reader says for a picture on the bench. */
+  protected summary(d: DeviceRow): string {
+    return `${d.computerName}: ${d.issues.map((i) => i.text).join(', ') || 'no problems found'}`;
+  }
 
   constructor() {
     inject(DeviceApi)

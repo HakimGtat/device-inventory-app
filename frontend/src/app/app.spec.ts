@@ -65,6 +65,47 @@ describe('pages', () => {
     expect(names(page)).toEqual(['OTT-1']);
   });
 
+  it('sorts devices into trays, worst first', async () => {
+    const { page } = await list([
+      device(1, 'FINE', []),
+      device(2, 'FAILED', ['BASELINE_FAILED']),
+      device(3, 'WORST', ['WINDOWS_UNSUPPORTED', 'LOW_DISK']),
+      device(4, 'MINOR', ['LOW_DISK']),
+    ]);
+    const trays = [...page.querySelectorAll('.tray')].map((tray) =>
+      [...tray.querySelectorAll('li span')].map((name) => name.textContent),
+    );
+    expect(trays).toEqual([['WORST', 'FAILED'], ['MINOR'], ['FINE']]);
+  });
+
+  it('shows the picture that fits the model and its state', async () => {
+    const { page } = await list([
+      { ...device(1, 'A', ['BASELINE_FAILED']), model: 'Desktop Mini' },
+      { ...device(2, 'B', ['LOW_DISK']), model: 'Laptop 15' },
+      { ...device(3, 'C', ['LOW_DISK', 'NOT_SEEN']), model: 'Laptop 13' },
+      { ...device(4, 'D', []), model: 'Something new' },
+    ]);
+    const files = [...page.querySelectorAll('app-device-picture img')].map((i) =>
+      i.getAttribute('src'),
+    );
+    expect(files).toEqual([
+      'devices/mini-first-480.webp',
+      'devices/laptop-small-asleep-480.webp',
+      'devices/laptop-large-next-480.webp',
+      'devices/laptop-none-480.webp',
+    ]);
+  });
+
+  it('keeps the bench short for a large fleet', async () => {
+    const { page } = await list(
+      Array.from({ length: 40 }, (_, i) => device(i, `PC-${i}`, ['LOW_DISK'])),
+    );
+    const tray = page.querySelectorAll('.tray')[1];
+    expect(tray.querySelectorAll('li').length).toBe(12);
+    expect(tray.textContent).toContain('28 more in the list below');
+    expect(names(page).length).toBe(40);
+  });
+
   it('says so when the back end cannot be reached', async () => {
     const fixture = TestBed.createComponent(DeviceListPage);
     http.expectOne('/api/devices').error(new ProgressEvent('error'));

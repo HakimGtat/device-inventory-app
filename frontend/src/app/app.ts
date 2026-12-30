@@ -5,7 +5,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   imports: [RouterLink, RouterOutlet],
   selector: 'app-root',
   template: `
-    <header>
+    <header class="top">
       <a routerLink="/">Device inventory</a>
     </header>
     <main><router-outlet /></main>
