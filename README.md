@@ -73,7 +73,7 @@ Invoke-Pester .\collector\tests    # PowerShell: needs Pester 5 or later
 | `collector` | PowerShell that reads a PC and sends a report |
 | `backend/src/main/java/inventory` | `DeviceController` web addresses, `DeviceRules` what needs attention, `DeviceRepository` SQL, `ApiKeyFilter` the key |
 | `backend/src/main/resources/db/migration` | The database tables and the Windows support dates |
-| `frontend/src/app` | `device-list` and `device-details` pages, `device-api` calls the back end |
+| `frontend/src/app` | `device-list` and `device-details` pages, `device-picture` draws a computer, `device-api` calls the back end |
 
 ## Known limits
 

@@ -26,6 +26,7 @@
               }
             ],
             "styles": [
+              "@fontsource-variable/archivo/standard.css",
               "src/styles.css"
             ]
           },

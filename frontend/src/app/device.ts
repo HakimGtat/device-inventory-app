@@ -47,3 +47,17 @@ export const ISSUE_NAMES: Record<string, string> = {
   NOT_SEEN: 'Not seen lately',
   OLD_FIRMWARE: 'Old firmware',
 };
+
+export type Urgency = 'first' | 'next' | 'none';
+
+const FIX_FIRST = ['WINDOWS_UNSUPPORTED', 'BASELINE_FAILED'];
+
+export function isSerious(issue: Issue): boolean {
+  return FIX_FIRST.includes(issue.code);
+}
+
+/** Puts a device in one of the three trays on the bench. */
+export function urgency(device: DeviceRow): Urgency {
+  if (device.issues.some(isSerious)) return 'first';
+  return device.issues.length > 0 ? 'next' : 'none';
+}

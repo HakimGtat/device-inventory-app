@@ -1,0 +1,223 @@
+.back {
+  color: #fff;
+  text-underline-offset: 0.2em;
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(12rem, 22rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  margin-top: 1.5rem;
+}
+.model {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--mat-text);
+}
+.problems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.problems li {
+  padding: 0.4rem 0.75rem;
+  border-radius: 5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--next);
+}
+.problems .serious {
+  color: #fff;
+  background: var(--first);
+}
+.problems .fine {
+  color: #fff;
+  background: var(--fine);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3.5rem clamp(2rem, 6vw, 5rem);
+  padding: 3rem var(--edge) 5rem;
+}
+.body h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.body p {
+  max-width: 40rem;
+  margin: 0.5rem 0 0;
+  color: var(--soft);
+}
+.body .figure {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.body .over {
+  color: var(--first-text);
+}
+
+.ruler {
+  position: relative;
+  height: 4.75rem;
+  margin-top: 1rem;
+}
+.track {
+  position: absolute;
+  inset: 1.6rem 0 auto;
+  height: 1.1rem;
+  border-radius: 4px;
+  overflow: hidden;
+  /* Stripes mean no updates, so the bar reads without colour. */
+  background: repeating-linear-gradient(115deg, #f3bcc2 0 5px, #fbe6e8 5px 10px);
+}
+.covered {
+  height: 100%;
+  background: var(--mat);
+}
+.today {
+  position: absolute;
+  top: 1.3rem;
+  width: 3px;
+  height: 1.7rem;
+  margin-left: -1.5px;
+  background: var(--ink);
+  outline: 2px solid var(--page);
+}
+.today span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.year {
+  position: absolute;
+  top: 3.15rem;
+  padding-left: 0.35rem;
+  border-left: 1.5px solid #9fb2d2;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--soft);
+}
+.gauge {
+  height: 1.1rem;
+  margin: 1.1rem 0 0.9rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #cfdcf0;
+}
+.gauge div {
+  height: 100%;
+  background: var(--mat);
+}
+
+.gauge.low div {
+  background: var(--first);
+}
+
+.hardware,
+.checks {
+  grid-column: 1 / -1;
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0.75rem 0 0;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+dt {
+  color: var(--soft);
+}
+dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.checks ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 5rem);
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.checks h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.checks li p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+.checks li span {
+  max-width: 9rem;
+  font-size: 0.875rem;
+  text-align: right;
+  color: var(--soft);
+}
+.checks strong {
+  padding: 0.1rem 0;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-align: center;
+  color: var(--fine-text);
+  background: #d5ece4;
+}
+.checks .fail strong {
+  color: #fff;
+  background: var(--first);
+}
+.checks .unknown strong {
+  color: var(--ink);
+  background: var(--next);
+}
+
+@media (max-width: 52rem) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+  .checks ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 44rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .intro app-device-picture {
+    max-width: 14rem;
+  }
+  .checks li {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+  }
+  .checks li span {
+    grid-column: 2;
+    max-width: none;
+    text-align: left;
+  }
+}

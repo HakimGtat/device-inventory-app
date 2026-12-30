@@ -1,0 +1,267 @@
+.trays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.tray {
+  flex: var(--count) 1 calc(var(--count) * 6.6rem);
+  min-width: 14rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-radius: 14px;
+  background: var(--mat-deep);
+  /* A tray pressed into the mat: dark on the upper inside edge, light on the lower rim. */
+  box-shadow:
+    inset 0 3px 5px rgb(6 26 64 / 0.45),
+    0 1px 0 rgb(255 255 255 / 0.22);
+}
+.tray h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.tray ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 7rem);
+  gap: 1.1rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tray li a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+}
+.tray li span {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  font-stretch: 84%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.tray li a:hover span {
+  text-decoration: underline;
+}
+.tray app-device-picture {
+  max-width: 7.5rem;
+  margin-inline: auto;
+  transition: transform 0.18s ease-out;
+}
+.tray a:hover app-device-picture,
+.tray a:focus-visible app-device-picture {
+  transform: translateY(-4px);
+}
+/* The urgent tray takes a full row and shows its devices larger. */
+.tray.first {
+  flex-basis: 100%;
+}
+.tray.first ul {
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+.tray.first app-device-picture {
+  max-width: 9rem;
+}
+.tray .empty,
+.tray p {
+  color: var(--mat-text);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: 2.5rem var(--edge) 4rem;
+}
+.search {
+  display: block;
+  font-weight: 650;
+}
+.search input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: #fff;
+  border: 1.5px solid #7587a6;
+  border-radius: 6px;
+}
+aside h2 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1rem;
+}
+.problem {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.problem:hover {
+  background: #dfe8f6;
+}
+.problem[aria-pressed='true'] {
+  color: #fff;
+  background: var(--mat);
+}
+.problem b {
+  font-weight: 650;
+}
+
+.showing {
+  margin: 0 0 0.75rem;
+  color: var(--soft);
+}
+.device a {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-stretch: 106%;
+  color: var(--ink);
+  text-decoration-color: #9fb2d2;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+.device a:hover {
+  color: var(--mat);
+  text-decoration-color: currentColor;
+}
+.date {
+  white-space: nowrap;
+}
+.pips {
+  display: flex;
+  gap: 2px;
+  width: 6rem;
+  height: 5px;
+  margin-top: 0.45rem;
+}
+.pips i {
+  flex-basis: 0;
+}
+.pips i[style*='flex-grow: 0'] {
+  display: none;
+}
+.pips .fail {
+  background: var(--first);
+}
+.pips .unknown {
+  background: var(--next);
+}
+.pips .pass {
+  background: #a9b9d2;
+}
+.issues ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.issues li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.issues li + li {
+  margin-top: 0.2rem;
+}
+.issues li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+  background: var(--next);
+}
+.issues .serious {
+  font-weight: 600;
+  color: var(--first-text);
+}
+.issues .serious::before {
+  background: var(--first);
+}
+.issues .fine {
+  color: var(--soft);
+}
+.issues .fine::before {
+  background: var(--fine);
+}
+.nothing {
+  padding-block: 2rem;
+}
+
+@media (max-width: 60rem) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside [role='group'] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  aside h2 {
+    flex-basis: 100%;
+    margin-bottom: 0;
+  }
+  .problem {
+    width: auto;
+    margin: 0;
+    gap: 0.6rem;
+    border: 1.5px solid #b4c3dc;
+  }
+}
+@media (max-width: 44rem) {
+  .tray {
+    flex-basis: 100%;
+  }
+  .tray ul,
+  .tray.first ul {
+    grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr));
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+  tr {
+    padding: 1.1rem 0;
+  }
+  td {
+    padding: 0;
+    border: 0;
+  }
+  tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  td[data-label] {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    margin-top: 0.5rem;
+  }
+  td[data-label]::before {
+    content: attr(data-label);
+    grid-row: span 2;
+    color: var(--soft);
+  }
+  .issues {
+    margin-top: 0.75rem;
+  }
+}

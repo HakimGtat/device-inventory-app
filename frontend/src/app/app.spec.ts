@@ -58,11 +58,34 @@ describe('pages', () => {
     await fixture.whenStable();
     expect(names(page)).toEqual(['OTT-1', 'OTT-2']);
 
-    const select = page.querySelector('select')!;
-    select.value = 'LOW_DISK';
-    select.dispatchEvent(new Event('change'));
+    [...page.querySelectorAll('button')]
+      .find((b) => b.textContent.includes('Low disk space'))!
+      .click();
     await fixture.whenStable();
     expect(names(page)).toEqual(['OTT-1']);
+  });
+
+  it('sorts devices into trays, worst first', async () => {
+    const { page } = await list([
+      device(1, 'FINE', []),
+      device(2, 'FAILED', ['BASELINE_FAILED']),
+      device(3, 'WORST', ['WINDOWS_UNSUPPORTED', 'LOW_DISK']),
+      device(4, 'MINOR', ['LOW_DISK']),
+    ]);
+    const trays = [...page.querySelectorAll('.tray')].map((tray) =>
+      [...tray.querySelectorAll('li span')].map((name) => name.textContent),
+    );
+    expect(trays).toEqual([['WORST', 'FAILED'], ['MINOR'], ['FINE']]);
+  });
+
+  it('keeps the bench short for a large fleet', async () => {
+    const { page } = await list(
+      Array.from({ length: 40 }, (_, i) => device(i, `PC-${i}`, ['LOW_DISK'])),
+    );
+    const tray = page.querySelectorAll('.tray')[1];
+    expect(tray.querySelectorAll('li').length).toBe(12);
+    expect(tray.textContent).toContain('28 more in the list below');
+    expect(names(page).length).toBe(40);
   });
 
   it('says so when the back end cannot be reached', async () => {

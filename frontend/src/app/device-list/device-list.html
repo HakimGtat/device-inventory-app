@@ -1,99 +1,149 @@
 @if (error()) {
-  <p role="alert">
+  <p class="notice" role="alert">
     The device list could not be loaded. Check that the back end is running, then refresh.
   </p>
 } @else if (devices(); as all) {
   @if (all.length === 0) {
-    <h1>No devices yet</h1>
-    <p>
-      Run <code>Send-SampleDevices.ps1</code> to add made-up ones, or
-      <code>Send-DeviceReport.ps1</code> to add this PC.
-    </p>
-  } @else {
-    <h1>{{ needAttention() }} of {{ all.length }} devices need attention</h1>
-
-    <div class="filters">
-      <label>
-        Search
-        <input
-          type="search"
-          placeholder="Name, serial, model or Windows"
-          [value]="search()"
-          (input)="search.set($any($event.target).value)"
-        />
-      </label>
-      <label>
-        Problem
-        <select (change)="issue.set($any($event.target).value)">
-          <option value="">Any or none</option>
-          @for (entry of issueCounts(); track entry.code) {
-            <option [value]="entry.code" [selected]="entry.code === issue()">
-              {{ entry.name }} ({{ entry.count }})
-            </option>
-          }
-        </select>
-      </label>
-      <p class="count" aria-live="polite">Showing {{ shown().length }}</p>
+    <div class="notice">
+      <h1>No devices yet</h1>
+      <p>
+        Run <code>Send-SampleDevices.ps1</code> to add made-up ones, or
+        <code>Send-DeviceReport.ps1</code> to add this PC.
+      </p>
     </div>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Device</th>
-            <th>Windows</th>
-            <th>Security checks</th>
-            <th>Last seen</th>
-            <th>Needs attention</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (d of shown(); track d.id) {
-            <tr>
-              <td>
-                <a [routerLink]="['/devices', d.id]">{{ d.computerName }}</a>
-                <small>{{ d.manufacturer }} {{ d.model }}</small>
-              </td>
-              <td>
-                {{ d.windows }}
-                <small>{{
-                  d.supportEnds ? 'Updates until ' + d.supportEnds : 'Support date unknown'
-                }}</small>
-              </td>
-              <td>
-                @if (d.baseline; as b) {
-                  {{ b.passed }} of {{ b.passed + b.failed + b.unknown }} passed
-                  @if (b.unknown) {
-                    <small>{{ b.unknown }} could not be read</small>
-                  }
-                } @else {
-                  <span class="muted">Never checked</span>
-                }
-              </td>
-              <td class="nowrap">{{ d.lastSeen | date: 'yyyy-MM-dd' }}</td>
-              <td>
-                @for (i of d.issues; track i.code) {
-                  <span
-                    class="issue"
-                    [class.serious]="
-                      i.code === 'WINDOWS_UNSUPPORTED' || i.code === 'BASELINE_FAILED'
-                    "
-                    >{{ i.text }}</span
+  } @else {
+    <section class="mat" aria-labelledby="headline">
+      <h1 id="headline">{{ needAttention() }} of {{ all.length }} devices need attention</h1>
+      <div class="trays">
+        @for (tray of trays(); track tray.urgency) {
+          <section class="tray" [class]="tray.urgency" [style.--count]="tray.devices.length || 1">
+            <h2>
+              {{ tray.name }} <span>{{ tray.total }}</span>
+            </h2>
+            <ul>
+              @for (d of tray.devices; track d.id) {
+                <li>
+                  <a
+                    [routerLink]="['/devices', d.id]"
+                    [attr.aria-label]="summary(d)"
+                    [title]="summary(d)"
                   >
-                } @empty {
-                  <span class="muted">Nothing</span>
-                }
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="5">No device matches. Clear the search or choose another problem.</td>
-            </tr>
+                    <app-device-picture [device]="d" />
+                    <span>{{ d.computerName }}</span>
+                  </a>
+                </li>
+              } @empty {
+                <li class="empty">None</li>
+              }
+            </ul>
+            @if (tray.total > tray.devices.length) {
+              <p>{{ tray.total - tray.devices.length }} more in the list below</p>
+            }
+          </section>
+        }
+      </div>
+    </section>
+
+    <div class="work">
+      <aside aria-label="Filters">
+        <label class="search">
+          Search
+          <input
+            type="search"
+            placeholder="Name, serial or model"
+            [value]="search()"
+            (input)="search.set($any($event.target).value)"
+          />
+        </label>
+        <div role="group" aria-labelledby="problems">
+          <h2 id="problems">Problems</h2>
+          <button
+            type="button"
+            class="problem"
+            [attr.aria-pressed]="!issue()"
+            (click)="issue.set('')"
+          >
+            <span>All devices</span><b>{{ all.length }}</b>
+          </button>
+          @for (entry of issueCounts(); track entry.code) {
+            <button
+              type="button"
+              class="problem"
+              [attr.aria-pressed]="entry.code === issue()"
+              (click)="issue.set(entry.code === issue() ? '' : entry.code)"
+            >
+              <span>{{ entry.name }}</span><b>{{ entry.count }}</b>
+            </button>
           }
-        </tbody>
-      </table>
+        </div>
+      </aside>
+
+      <section class="list" aria-label="Devices">
+        <p class="showing" aria-live="polite">Showing {{ shown().length }} of {{ all.length }}</p>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">Device</th>
+              <th role="columnheader">Windows</th>
+              <th role="columnheader">Checks passed</th>
+              <th role="columnheader">Last seen</th>
+              <th role="columnheader">Problems</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            @for (d of shown(); track d.id) {
+              <tr role="row">
+                <td role="cell" class="device">
+                  <a [routerLink]="['/devices', d.id]">{{ d.computerName }}</a>
+                  <small>{{ d.manufacturer }} {{ d.model }}</small>
+                </td>
+                <td role="cell" data-label="Windows">
+                  {{ d.windows }}
+                  <small>
+                    @if (d.supportEnds) {
+                      Updates until <span class="date">{{ d.supportEnds }}</span>
+                    } @else {
+                      Support date unknown
+                    }
+                  </small>
+                </td>
+                <td role="cell" data-label="Checks passed">
+                  @if (d.baseline; as b) {
+                    {{ b.passed }} of {{ b.passed + b.failed + b.unknown }}
+                    <span class="pips" aria-hidden="true">
+                      <i class="fail" [style.flex-grow]="b.failed"></i>
+                      <i class="unknown" [style.flex-grow]="b.unknown"></i>
+                      <i class="pass" [style.flex-grow]="b.passed"></i>
+                    </span>
+                  } @else {
+                    Never checked
+                  }
+                </td>
+                <td role="cell" data-label="Last seen" class="date">
+                  {{ d.lastSeen | date: 'yyyy-MM-dd' }}
+                </td>
+                <td role="cell" class="issues">
+                  <ul>
+                    @for (i of d.issues; track i.code) {
+                      <li [class.serious]="isSerious(i)">{{ i.text }}</li>
+                    } @empty {
+                      <li class="fine">No problems found</li>
+                    }
+                  </ul>
+                </td>
+              </tr>
+            } @empty {
+              <tr role="row">
+                <td role="cell" colspan="5" class="nothing">
+                  No device matches. Clear the search or choose All devices.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
     </div>
   }
 } @else {
-  <p>Loading devices…</p>
+  <p class="notice">Loading devices…</p>
 }
