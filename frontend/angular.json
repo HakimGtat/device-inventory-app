@@ -50,6 +50,25 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "preview": {
+              "baseHref": "./",
+              "outputPath": "dist/preview",
+              "outputHashing": "none",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/device-api.ts",
+                  "with": "preview/device-api.ts"
+                }
+              ],
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": false
+              }
             }
           },
           "defaultConfiguration": "production"

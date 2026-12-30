@@ -6,7 +6,7 @@ svg {
   width: 100%;
   height: auto;
   overflow: visible;
-  --screen: var(--fine);
+  --screen: var(--mat);
   --mark: #fff;
 }
 .urgency-first {
@@ -16,64 +16,35 @@ svg {
   --screen: var(--next);
   --mark: var(--ink);
 }
-.shadow {
-  fill: #0a2350;
-  opacity: 0.38;
-}
 .case {
-  fill: #dfe5ee;
+  fill: #dce5f4;
 }
 .case-dark {
-  fill: #1a2236;
+  fill: var(--ink);
 }
-.edge {
-  fill: #aab5c6;
-}
-.hinge,
-.slot {
-  fill: #3a4560;
-}
-.key {
-  fill: #59657d;
-}
-.pad {
-  fill: #c5cedb;
-}
+.keys,
 .stand {
-  fill: #aab5c6;
+  fill: #a9b9d6;
 }
-.stand-foot {
-  fill: #dfe5ee;
-}
-.light,
 .screen {
   fill: var(--screen);
 }
-.glare {
-  fill: #fff;
-  opacity: 0.09;
-}
 .count {
-  font-size: 44px;
-  font-weight: 750;
-  font-stretch: 112%;
+  font-size: 40px;
+  font-weight: 700;
   fill: var(--mark);
 }
 .check {
   fill: none;
   stroke: var(--mark);
-  stroke-width: 6.5;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-/* No report lately: the screen is off, and only the number keeps its colour. */
+/* No report lately: the screen is off. */
 .asleep .screen {
-  fill: #2b3550;
+  fill: #35415f;
 }
 .asleep .count {
-  fill: #ff9aa4;
-}
-.asleep .light {
-  fill: #59657d;
-}
-.asleep.urgency-next .count {
-  fill: var(--next);
+  fill: #fff;
 }

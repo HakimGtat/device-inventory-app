@@ -16,7 +16,7 @@
       <h1 id="headline">{{ needAttention() }} of {{ all.length }} devices need attention</h1>
       <div class="trays">
         @for (tray of trays(); track tray.urgency) {
-          <section class="tray" [class]="tray.urgency" [style.--count]="tray.devices.length || 1">
+          <section class="tray" [class]="tray.urgency">
             <h2>
               {{ tray.name }} <span>{{ tray.total }}</span>
             </h2>
@@ -44,9 +44,9 @@
       </div>
     </section>
 
-    <div class="work">
-      <aside aria-label="Filters">
-        <label class="search">
+    <section class="list" aria-label="Devices">
+      <div class="filters">
+        <label>
           Search
           <input
             type="search"
@@ -55,94 +55,65 @@
             (input)="search.set($any($event.target).value)"
           />
         </label>
-        <div role="group" aria-labelledby="problems">
-          <h2 id="problems">Problems</h2>
-          <button
-            type="button"
-            class="problem"
-            [attr.aria-pressed]="!issue()"
-            (click)="issue.set('')"
-          >
-            <span>All devices</span><b>{{ all.length }}</b>
-          </button>
-          @for (entry of issueCounts(); track entry.code) {
-            <button
-              type="button"
-              class="problem"
-              [attr.aria-pressed]="entry.code === issue()"
-              (click)="issue.set(entry.code === issue() ? '' : entry.code)"
-            >
-              <span>{{ entry.name }}</span><b>{{ entry.count }}</b>
-            </button>
-          }
-        </div>
-      </aside>
-
-      <section class="list" aria-label="Devices">
-        <p class="showing" aria-live="polite">Showing {{ shown().length }} of {{ all.length }}</p>
-        <table role="table">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th role="columnheader">Device</th>
-              <th role="columnheader">Windows</th>
-              <th role="columnheader">Checks passed</th>
-              <th role="columnheader">Last seen</th>
-              <th role="columnheader">Problems</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            @for (d of shown(); track d.id) {
-              <tr role="row">
-                <td role="cell" class="device">
-                  <a [routerLink]="['/devices', d.id]">{{ d.computerName }}</a>
-                  <small>{{ d.manufacturer }} {{ d.model }}</small>
-                </td>
-                <td role="cell" data-label="Windows">
-                  {{ d.windows }}
-                  <small>
-                    @if (d.supportEnds) {
-                      Updates until <span class="date">{{ d.supportEnds }}</span>
-                    } @else {
-                      Support date unknown
-                    }
-                  </small>
-                </td>
-                <td role="cell" data-label="Checks passed">
-                  @if (d.baseline; as b) {
-                    {{ b.passed }} of {{ b.passed + b.failed + b.unknown }}
-                    <span class="pips" aria-hidden="true">
-                      <i class="fail" [style.flex-grow]="b.failed"></i>
-                      <i class="unknown" [style.flex-grow]="b.unknown"></i>
-                      <i class="pass" [style.flex-grow]="b.passed"></i>
-                    </span>
-                  } @else {
-                    Never checked
-                  }
-                </td>
-                <td role="cell" data-label="Last seen" class="date">
-                  {{ d.lastSeen | date: 'yyyy-MM-dd' }}
-                </td>
-                <td role="cell" class="issues">
-                  <ul>
-                    @for (i of d.issues; track i.code) {
-                      <li [class.serious]="isSerious(i)">{{ i.text }}</li>
-                    } @empty {
-                      <li class="fine">No problems found</li>
-                    }
-                  </ul>
-                </td>
-              </tr>
-            } @empty {
-              <tr role="row">
-                <td role="cell" colspan="5" class="nothing">
-                  No device matches. Clear the search or choose All devices.
-                </td>
-              </tr>
+        <label>
+          Problem
+          <select (change)="issue.set($any($event.target).value)">
+            <option value="">Any or none</option>
+            @for (entry of issueCounts(); track entry.code) {
+              <option [value]="entry.code" [selected]="entry.code === issue()">
+                {{ entry.name }} ({{ entry.count }})
+              </option>
             }
-          </tbody>
-        </table>
-      </section>
-    </div>
+          </select>
+        </label>
+        <p aria-live="polite">Showing {{ shown().length }} of {{ all.length }}</p>
+      </div>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">Device</th>
+            <th role="columnheader">Problems</th>
+            <th role="columnheader">Windows</th>
+            <th role="columnheader">Checks passed</th>
+            <th role="columnheader">Last seen</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          @for (d of shown(); track d.id) {
+            <tr role="row">
+              <td role="cell">
+                <a [routerLink]="['/devices', d.id]">{{ d.computerName }}</a>
+              </td>
+              <td role="cell" class="problem">
+                @if (d.issues.length) {
+                  <span [class.serious]="isSerious(d.issues[0])">{{ d.issues[0].text }}</span>
+                  @if (d.issues.length > 1) {
+                    <span class="more">&ngsp;and {{ d.issues.length - 1 }} more</span>
+                  }
+                } @else {
+                  <span class="more">None found</span>
+                }
+              </td>
+              <td role="cell" data-label="Windows">{{ d.windows }}</td>
+              <td role="cell" data-label="Checks passed">
+                @if (d.baseline; as b) {
+                  {{ b.passed }} of {{ b.passed + b.failed + b.unknown }}
+                } @else {
+                  Never checked
+                }
+              </td>
+              <td role="cell" data-label="Last seen">{{ d.lastSeen | date: 'yyyy-MM-dd' }}</td>
+            </tr>
+          } @empty {
+            <tr role="row">
+              <td role="cell" colspan="5">
+                No device matches. Clear the search or choose another problem.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
   }
 } @else {
   <p class="notice">Loading devices…</p>

@@ -1,89 +1,42 @@
-<svg viewBox="0 0 160 130" [class]="['urgency-' + urgency(), asleep() ? 'asleep' : '']">
+<svg viewBox="0 0 160 116" [class]="['urgency-' + urgency(), asleep() ? 'asleep' : '']">
   @switch (kind()) {
     @case ('laptop') {
-      <path class="shadow" d="M18 10h132a5 5 0 0 1 5 5v110a5 5 0 0 1-5 5H18z" />
-      <rect class="case-dark" x="13" y="3" width="134" height="81" rx="5" />
-      <rect class="screen" x="18" y="8" width="124" height="70" rx="1.5" />
-      <path class="glare" d="M96 8h34L92 78H58z" />
-      <rect class="hinge" x="30" y="83" width="100" height="4" />
-      <rect class="case" x="8" y="86" width="144" height="40" rx="5" />
-      <path
-        class="edge"
-        d="M8 121v0a5 5 0 0 0 5 5h134a5 5 0 0 0 5-5v-2a5 5 0 0 1-5 4H13a5 5 0 0 1-5-4z"
-      />
-      @for (row of keyRows; track row) {
-        @for (column of keyColumns; track column) {
-          <rect
-            class="key"
-            [attr.x]="21 + column * 9.9"
-            [attr.y]="90 + row * 6.2"
-            width="8.6"
-            height="5"
-            rx="1"
-          />
-        }
-      }
-      <rect class="pad" x="60" y="110.5" width="40" height="10" rx="1.5" />
+      <rect class="case-dark" x="18" y="2" width="124" height="80" rx="6" />
+      <rect class="screen" x="24" y="8" width="112" height="68" rx="2" />
+      <path class="case" d="M18 85h124l12 20a4 4 0 0 1-3.5 6H9.5a4 4 0 0 1-3.5-6z" />
+      <path class="keys" d="M27 90h106l4.5 9h-115z" />
+      <path class="keys" d="M65 103h30l1.5 5h-33z" />
     }
     @default {
-      <g [attr.transform]="kind() === 'tower' ? 'translate(39 0)' : null">
-        <path class="shadow" d="M11 10h112a4 4 0 0 1 4 4v72H11z" />
-        <rect class="stand" x="55" y="74" width="20" height="17" />
-        <rect class="stand-foot" x="40" y="88" width="50" height="6" rx="3" />
-        <rect class="case-dark" x="6" y="3" width="118" height="78" rx="4" />
-        <rect class="screen" x="10" y="7" width="110" height="68" rx="1" />
-        <path class="glare" d="M80 7h30L74 75H44z" />
-      </g>
-      <g [attr.transform]="kind() === 'tower' ? 'translate(39 0)' : null">
-        <path class="shadow" d="M10 105h93v24H10z" />
-        <rect class="case" x="6" y="101" width="94" height="24" rx="3" />
-        @for (row of keyRows; track row) {
-          @for (column of keyColumns; track column) {
-            <rect
-              class="key"
-              [attr.x]="9.5 + column * 7.3"
-              [attr.y]="104 + row * 6.3"
-              width="6.2"
-              height="5.1"
-              rx="1"
-            />
-          }
-        }
-        <rect class="shadow" x="109" y="105" width="13" height="22" rx="6.5" />
-        <rect class="case" x="106" y="102" width="13" height="21" rx="6.5" />
-        <rect class="key" x="111.5" y="106" width="2" height="5" rx="1" />
+      <g [attr.transform]="kind() === 'tower' ? 'translate(15 0)' : null">
+        <rect class="stand" x="57" y="80" width="14" height="24" />
+        <rect class="case" x="38" y="102" width="52" height="9" rx="4.5" />
+        <rect class="case-dark" x="4" y="2" width="120" height="82" rx="6" />
+        <rect class="screen" x="10" y="8" width="108" height="70" rx="2" />
       </g>
       @if (kind() === 'tower') {
-        <path class="shadow" d="M9 12h32v116H9z" />
-        <rect class="case-dark" x="4" y="7" width="33" height="117" rx="3" />
-        <rect class="slot" x="9" y="13" width="23" height="4" rx="1" />
-        <rect class="slot" x="9" y="20" width="23" height="4" rx="1" />
-        <circle class="light" cx="20.5" cy="34" r="3" />
-        @for (row of keyColumns; track row) {
-          <rect class="slot" x="9" [attr.y]="46 + row * 6" width="23" height="2.6" rx="1.3" />
-        }
+        <rect class="case" x="144" y="24" width="16" height="87" rx="3" />
+        <rect class="keys" x="148" y="32" width="8" height="3" rx="1.5" />
+        <rect class="keys" x="148" y="38" width="8" height="3" rx="1.5" />
       } @else {
-        <rect class="shadow" x="132" y="52" width="27" height="34" rx="4" />
-        <rect class="case-dark" x="129" y="48" width="27" height="33" rx="4" />
-        <circle class="light" cx="142.5" cy="73" r="2" />
-        <rect class="slot" x="134" y="54" width="17" height="2.4" rx="1.2" />
-        <rect class="slot" x="134" y="59" width="17" height="2.4" rx="1.2" />
+        <rect class="case" x="132" y="83" width="28" height="28" rx="4" />
+        <rect class="keys" x="138" y="90" width="16" height="3" rx="1.5" />
       }
     }
   }
   <g
     [attr.transform]="
       kind() === 'laptop'
-        ? 'translate(80 43)'
+        ? 'translate(80 42)'
         : kind() === 'tower'
-          ? 'translate(104 41)'
-          : 'translate(65 41)'
+          ? 'translate(79 43)'
+          : 'translate(64 43)'
     "
   >
     @if (count()) {
-      <text class="count" y="15.5" text-anchor="middle">{{ count() }}</text>
+      <text class="count" y="14" text-anchor="middle">{{ count() }}</text>
     } @else {
-      <path class="check" d="M-15 1 -5 11 16-11" />
+      <path class="check" d="M-14 1 -5 10 14-10" />
     }
   </g>
 </svg>

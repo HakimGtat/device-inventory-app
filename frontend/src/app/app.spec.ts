@@ -58,9 +58,9 @@ describe('pages', () => {
     await fixture.whenStable();
     expect(names(page)).toEqual(['OTT-1', 'OTT-2']);
 
-    [...page.querySelectorAll('button')]
-      .find((b) => b.textContent.includes('Low disk space'))!
-      .click();
+    const select = page.querySelector('select')!;
+    select.value = 'LOW_DISK';
+    select.dispatchEvent(new Event('change'));
     await fixture.whenStable();
     expect(names(page)).toEqual(['OTT-1']);
   });

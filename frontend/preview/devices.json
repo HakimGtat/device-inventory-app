@@ -1,0 +1,1474 @@
+[
+ {
+  "summary": {
+   "id": 5,
+   "computerName": "OTT-DT-010",
+   "serialNumber": "SAMPLE-OTT-DT-010",
+   "manufacturer": "Example Maker",
+   "model": "Desktop Mini",
+   "windows": "Windows 11 24H2 Enterprise",
+   "supportEnds": "2027-10-12",
+   "lastSeen": "2026-12-29T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-29T03:46:26Z",
+    "passed": 10,
+    "failed": 2,
+    "unknown": 0
+   },
+   "issues": [
+    {
+     "code": "BASELINE_FAILED",
+     "text": "2 security checks failed"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 16,
+  "diskTotalGb": 476,
+  "diskFreeGb": 188,
+  "firmwareDate": "2025-04-30",
+  "windowsBuild": 26100,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "fail",
+    "requirement": "1.7.2",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "fail",
+    "requirement": "2.5",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 6,
+   "computerName": "OTT-DT-011",
+   "serialNumber": "SAMPLE-OTT-DT-011",
+   "manufacturer": "Example Maker",
+   "model": "Desktop Mini",
+   "windows": "Windows 11 23H2 Enterprise",
+   "supportEnds": "2026-11-10",
+   "lastSeen": "2026-12-27T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-27T03:46:26Z",
+    "passed": 9,
+    "failed": 3,
+    "unknown": 0
+   },
+   "issues": [
+    {
+     "code": "WINDOWS_UNSUPPORTED",
+     "text": "Windows updates ended on 2026-11-10"
+    },
+    {
+     "code": "BASELINE_FAILED",
+     "text": "3 security checks failed"
+    },
+    {
+     "code": "OLD_FIRMWARE",
+     "text": "Firmware dates from 2023-04-30"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 8,
+  "diskTotalGb": 237,
+  "diskFreeGb": 64,
+  "firmwareDate": "2023-04-30",
+  "windowsBuild": 22631,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "fail",
+    "requirement": "2.1",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "fail",
+    "requirement": "2.5",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "fail",
+    "requirement": "3.2",
+    "found": "Sample value: does not meet the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 1,
+   "computerName": "OTT-LT-001",
+   "serialNumber": "SAMPLE-OTT-LT-001",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 14",
+   "windows": "Windows 11 26H2 Enterprise",
+   "supportEnds": "2029-10-09",
+   "lastSeen": "2026-12-30T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-30T03:46:26Z",
+    "passed": 12,
+    "failed": 0,
+    "unknown": 0
+   },
+   "issues": []
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 16,
+  "diskTotalGb": 476,
+  "diskFreeGb": 301,
+  "firmwareDate": "2026-07-30",
+  "windowsBuild": 26300,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 2,
+   "computerName": "OTT-LT-002",
+   "serialNumber": "SAMPLE-OTT-LT-002",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 14",
+   "windows": "Windows 11 25H2 Enterprise",
+   "supportEnds": "2028-10-10",
+   "lastSeen": "2026-12-29T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-29T03:46:26Z",
+    "passed": 12,
+    "failed": 0,
+    "unknown": 0
+   },
+   "issues": []
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 16,
+  "diskTotalGb": 476,
+  "diskFreeGb": 212,
+  "firmwareDate": "2026-07-30",
+  "windowsBuild": 26200,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 3,
+   "computerName": "OTT-LT-003",
+   "serialNumber": "SAMPLE-OTT-LT-003",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 14",
+   "windows": "Windows 11 25H2 Enterprise",
+   "supportEnds": "2028-10-10",
+   "lastSeen": "2026-12-30T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-30T03:46:26Z",
+    "passed": 11,
+    "failed": 1,
+    "unknown": 0
+   },
+   "issues": [
+    {
+     "code": "BASELINE_FAILED",
+     "text": "1 security check failed"
+    },
+    {
+     "code": "LOW_DISK",
+     "text": "Only 31 GB free of 476 GB"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 16,
+  "diskTotalGb": 476,
+  "diskFreeGb": 31,
+  "firmwareDate": "2026-04-30",
+  "windowsBuild": 26200,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "fail",
+    "requirement": "2.5",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 4,
+   "computerName": "OTT-LT-004",
+   "serialNumber": "SAMPLE-OTT-LT-004",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 15",
+   "windows": "Windows 11 25H2 Enterprise",
+   "supportEnds": "2028-10-10",
+   "lastSeen": "2026-12-28T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-28T03:46:26Z",
+    "passed": 11,
+    "failed": 0,
+    "unknown": 1
+   },
+   "issues": [
+    {
+     "code": "BASELINE_INCOMPLETE",
+     "text": "1 security check could not be read"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 32,
+  "diskTotalGb": 953,
+  "diskFreeGb": 640,
+  "firmwareDate": "2026-01-30",
+  "windowsBuild": 26200,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "unknown",
+    "requirement": "1.4",
+    "found": "Could not read: Access denied"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 10,
+   "computerName": "TOR-DT-030",
+   "serialNumber": "SAMPLE-TOR-DT-030",
+   "manufacturer": "Example Maker",
+   "model": "Desktop Tower",
+   "windows": "Windows 11 24H2 Professional",
+   "supportEnds": "2026-10-13",
+   "lastSeen": "2026-12-26T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-26T03:46:26Z",
+    "passed": 11,
+    "failed": 1,
+    "unknown": 0
+   },
+   "issues": [
+    {
+     "code": "WINDOWS_UNSUPPORTED",
+     "text": "Windows updates ended on 2026-10-13"
+    },
+    {
+     "code": "BASELINE_FAILED",
+     "text": "1 security check failed"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 32,
+  "diskTotalGb": 953,
+  "diskFreeGb": 511,
+  "firmwareDate": "2025-09-30",
+  "windowsBuild": 26100,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "fail",
+    "requirement": "2.1",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 7,
+   "computerName": "TOR-LT-020",
+   "serialNumber": "SAMPLE-TOR-LT-020",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 14",
+   "windows": "Windows 11 26H2 Enterprise",
+   "supportEnds": "2029-10-09",
+   "lastSeen": "2026-12-30T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-30T03:46:26Z",
+    "passed": 12,
+    "failed": 0,
+    "unknown": 0
+   },
+   "issues": []
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 16,
+  "diskTotalGb": 476,
+  "diskFreeGb": 355,
+  "firmwareDate": "2026-06-30",
+  "windowsBuild": 26300,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 8,
+   "computerName": "TOR-LT-021",
+   "serialNumber": "SAMPLE-TOR-LT-021",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 13",
+   "windows": "Windows 10 22H2 Professional",
+   "supportEnds": "2025-10-14",
+   "lastSeen": "2026-11-13T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-11-13T03:46:26Z",
+    "passed": 7,
+    "failed": 4,
+    "unknown": 1
+   },
+   "issues": [
+    {
+     "code": "WINDOWS_UNSUPPORTED",
+     "text": "Windows updates ended on 2025-10-14"
+    },
+    {
+     "code": "BASELINE_FAILED",
+     "text": "4 security checks failed"
+    },
+    {
+     "code": "BASELINE_INCOMPLETE",
+     "text": "1 security check could not be read"
+    },
+    {
+     "code": "LOW_DISK",
+     "text": "Only 18 GB free of 237 GB"
+    },
+    {
+     "code": "NOT_SEEN",
+     "text": "No report for 47 days"
+    },
+    {
+     "code": "OLD_FIRMWARE",
+     "text": "Firmware dates from 2022-08-30"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 8,
+  "diskTotalGb": 237,
+  "diskFreeGb": 18,
+  "firmwareDate": "2022-08-30",
+  "windowsBuild": 19045,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "unknown",
+    "requirement": "1.4",
+    "found": "Could not read: Access denied"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "fail",
+    "requirement": "1.8",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "fail",
+    "requirement": "2.1",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "fail",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "fail",
+    "requirement": "3.2",
+    "found": "Sample value: does not meet the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 9,
+   "computerName": "TOR-LT-022",
+   "serialNumber": "SAMPLE-TOR-LT-022",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 15",
+   "windows": "Windows 11 25H2 Enterprise",
+   "supportEnds": "2028-10-10",
+   "lastSeen": "2026-12-29T03:46:26Z",
+   "baseline": null,
+   "issues": [
+    {
+     "code": "BASELINE_INCOMPLETE",
+     "text": "Security was never checked"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 32,
+  "diskTotalGb": 953,
+  "diskFreeGb": 702,
+  "firmwareDate": "2026-03-30",
+  "windowsBuild": 26200,
+  "checks": []
+ },
+ {
+  "summary": {
+   "id": 13,
+   "computerName": "VAN-DT-050",
+   "serialNumber": "SAMPLE-VAN-DT-050",
+   "manufacturer": "Example Maker",
+   "model": "Desktop Mini",
+   "windows": "Windows 11 25H2 Enterprise",
+   "supportEnds": "2028-10-10",
+   "lastSeen": "2026-12-28T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-28T03:46:26Z",
+    "passed": 11,
+    "failed": 1,
+    "unknown": 0
+   },
+   "issues": [
+    {
+     "code": "BASELINE_FAILED",
+     "text": "1 security check failed"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 16,
+  "diskTotalGb": 476,
+  "diskFreeGb": 295,
+  "firmwareDate": "2025-10-30",
+  "windowsBuild": 26200,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "fail",
+    "requirement": "2.2.2",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 14,
+   "computerName": "VAN-DT-051",
+   "serialNumber": "SAMPLE-VAN-DT-051",
+   "manufacturer": "Example Maker",
+   "model": "Desktop Tower",
+   "windows": "Microsoft Windows 11",
+   "supportEnds": null,
+   "lastSeen": "2026-12-30T03:46:26Z",
+   "baseline": null,
+   "issues": [
+    {
+     "code": "WINDOWS_UNKNOWN",
+     "text": "Windows build 99999 is not in the support table"
+    },
+    {
+     "code": "BASELINE_INCOMPLETE",
+     "text": "Security was never checked"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 64,
+  "diskTotalGb": 1907,
+  "diskFreeGb": 1240,
+  "firmwareDate": "2026-09-30",
+  "windowsBuild": 99999,
+  "checks": []
+ },
+ {
+  "summary": {
+   "id": 11,
+   "computerName": "VAN-LT-040",
+   "serialNumber": "SAMPLE-VAN-LT-040",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 14",
+   "windows": "Windows 11 26H1 Enterprise",
+   "supportEnds": "2029-03-13",
+   "lastSeen": "2026-12-30T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-12-30T03:46:26Z",
+    "passed": 12,
+    "failed": 0,
+    "unknown": 0
+   },
+   "issues": []
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 16,
+  "diskTotalGb": 476,
+  "diskFreeGb": 267,
+  "firmwareDate": "2026-05-30",
+  "windowsBuild": 28000,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "pass",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "pass",
+    "requirement": "3.2",
+    "found": "Sample value: meets the rule"
+   }
+  ]
+ },
+ {
+  "summary": {
+   "id": 12,
+   "computerName": "VAN-LT-041",
+   "serialNumber": "SAMPLE-VAN-LT-041",
+   "manufacturer": "Example Maker",
+   "model": "Laptop 13",
+   "windows": "Windows 11 24H2 Enterprise",
+   "supportEnds": "2027-10-12",
+   "lastSeen": "2026-10-28T03:46:26Z",
+   "baseline": {
+    "checkedAt": "2026-10-28T03:46:26Z",
+    "passed": 10,
+    "failed": 2,
+    "unknown": 0
+   },
+   "issues": [
+    {
+     "code": "BASELINE_FAILED",
+     "text": "2 security checks failed"
+    },
+    {
+     "code": "NOT_SEEN",
+     "text": "No report for 63 days"
+    },
+    {
+     "code": "OLD_FIRMWARE",
+     "text": "Firmware dates from 2023-09-30"
+    }
+   ]
+  },
+  "processor": "Example CPU 8-core",
+  "memoryGb": 8,
+  "diskTotalGb": 237,
+  "diskFreeGb": 97,
+  "firmwareDate": "2023-09-30",
+  "windowsBuild": 26100,
+  "checks": [
+   {
+    "id": "BL-01",
+    "title": "System drive is encrypted",
+    "result": "pass",
+    "requirement": "1.4",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-02",
+    "title": "Firewall is on for every network type",
+    "result": "pass",
+    "requirement": "1.7.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-03",
+    "title": "Antivirus scans in real time",
+    "result": "pass",
+    "requirement": "1.7.3",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-04",
+    "title": "Antivirus definitions are current",
+    "result": "fail",
+    "requirement": "1.7.3.3",
+    "found": "Sample value: does not meet the rule"
+   },
+   {
+    "id": "BL-05",
+    "title": "Antivirus is protected from tampering",
+    "result": "pass",
+    "requirement": "1.8",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-06",
+    "title": "Windows version still gets updates",
+    "result": "pass",
+    "requirement": "2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-07",
+    "title": "Old SMB 1 file sharing is off",
+    "result": "pass",
+    "requirement": "2.2.1",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-08",
+    "title": "Built-in accounts are disabled",
+    "result": "pass",
+    "requirement": "2.2.2",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-09",
+    "title": "AutoPlay is off for all drives",
+    "result": "pass",
+    "requirement": "2.5",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-10",
+    "title": "Secure Boot is on",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-11",
+    "title": "TPM 2.0 security chip is ready",
+    "result": "pass",
+    "requirement": "2.2 (ITSM.10.090)",
+    "found": "Sample value: meets the rule"
+   },
+   {
+    "id": "BL-12",
+    "title": "Windows was updated recently",
+    "result": "fail",
+    "requirement": "3.2",
+    "found": "Sample value: does not meet the rule"
+   }
+  ]
+ }
+]
