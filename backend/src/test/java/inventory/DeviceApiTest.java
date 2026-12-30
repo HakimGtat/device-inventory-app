@@ -128,6 +128,13 @@ class DeviceApiTest {
     }
 
     @Test
+    void rejectsReportsFromTheFuture() throws Exception {
+        send("device-reports", device("S1", "PC-1", "2027-06-01T10:00:00Z", 200)).andExpect(status().isBadRequest());
+        send("device-reports", device("S1", "PC-1", "2026-12-29T12:03:00Z", 200)).andExpect(status().isNoContent());
+        send("baseline-reports", baseline("PC-1", "2027-06-01T10:00:00Z", "pass")).andExpect(status().isBadRequest());
+    }
+
+    @Test
     void baselineNeedsExactlyOneMatchingDevice() throws Exception {
         String report = baseline("PC-1", "2026-12-28T11:00:00Z", "pass");
         send("baseline-reports", report).andExpect(status().isNotFound());

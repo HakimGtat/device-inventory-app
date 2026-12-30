@@ -1,6 +1,8 @@
 package inventory;
 
 import jakarta.validation.Valid;
+import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -36,10 +38,12 @@ public class DeviceController {
 
     private final DeviceRepository devices;
     private final DeviceRules rules;
+    private final Clock clock;
 
-    public DeviceController(DeviceRepository devices, DeviceRules rules) {
+    public DeviceController(DeviceRepository devices, DeviceRules rules, Clock clock) {
         this.devices = devices;
         this.rules = rules;
+        this.clock = clock;
     }
 
     @GetMapping("/devices")
@@ -60,12 +64,14 @@ public class DeviceController {
     @PostMapping("/device-reports")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void receiveDevice(@Valid @RequestBody DeviceReport report) {
+        rejectFutureDate(report.collectedAt());
         devices.save(report);
     }
 
     @PostMapping("/baseline-reports")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void receiveBaseline(@Valid @RequestBody BaselineReport report) {
+        rejectFutureDate(report.checkedAt());
         List<Long> matches = devices.findIdsByName(report.computerName());
         if (matches.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,
@@ -80,6 +86,17 @@ public class DeviceController {
         } catch (DuplicateKeyException e) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "This report was already sent, or it lists a check twice");
+        }
+    }
+
+    /**
+     * The newest report wins. One from a PC whose clock runs ahead would hide every later report,
+     * so it is refused. Five minutes covers clocks that are only slightly off.
+     */
+    private void rejectFutureDate(Instant date) {
+        if (date.isAfter(clock.instant().plus(Duration.ofMinutes(5)))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "The report is dated in the future. Check the clock of the PC that sent it");
         }
     }
 
