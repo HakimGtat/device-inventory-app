@@ -1,17 +1,23 @@
 # Device inventory
 
-A small web app that lists computers and shows which ones need attention, and why.
+A web app that lists a team's computers and shows which ones need attention, and why.
+
+![The device list with made-up computers](docs/device-list.png)
+
+| | |
+| --- | --- |
+| **Built with** | Java 21, Spring Boot, Angular, PowerShell, SQL |
+| **Flags** | Expired Windows support, failed or missing security checks, low disk space, devices that stopped reporting, old firmware |
+| **Tested** | Automated tests for the Java, Angular and PowerShell parts |
+| **Works with** | [Windows baseline checker](https://github.com/HakimGtat/windows-baseline-checker), which supplies the security results |
+
+This is a personal learning project. All sample devices are made up.
+
+## How it works
 
     Windows PC --(PowerShell, JSON)--> Java back end --(SQL)--> database
                                              |
                                              +--(JSON)--> Angular pages in the browser
-
-It flags Windows versions that no longer get updates, failed or missing security checks, low disk space, devices
-that stopped reporting, and old firmware. Security results come from the companion Windows baseline checker.
-
-![The device list with made-up computers](docs/device-list.png)
-
-This is a personal learning project. All sample devices are made up.
 
 ## Run it on Windows
 
