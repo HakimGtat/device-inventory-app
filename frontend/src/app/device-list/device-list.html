@@ -1,99 +1,62 @@
 @if (error()) {
-  <p role="alert">
-    The device list could not be loaded. Check that the back end is running, then refresh.
+  <p class="notice" role="alert">
+    The computers could not be loaded. Check that the back end is running, then refresh.
   </p>
 } @else if (devices(); as all) {
   @if (all.length === 0) {
-    <h1>No devices yet</h1>
-    <p>
-      Run <code>Send-SampleDevices.ps1</code> to add made-up ones, or
-      <code>Send-DeviceReport.ps1</code> to add this PC.
-    </p>
+    <div class="notice">
+      <h1>No computers yet</h1>
+      <p>
+        Run <code>Send-SampleDevices.ps1</code> to add made-up ones, or
+        <code>Send-DeviceReport.ps1</code> to add this PC.
+      </p>
+    </div>
   } @else {
-    <h1>{{ needAttention() }} of {{ all.length }} devices need attention</h1>
-
-    <div class="filters">
-      <label>
-        Search
-        <input
-          type="search"
-          placeholder="Name, serial, model or Windows"
-          [value]="search()"
-          (input)="search.set($any($event.target).value)"
-        />
-      </label>
-      <label>
-        Problem
-        <select (change)="issue.set($any($event.target).value)">
-          <option value="">Any or none</option>
-          @for (entry of issueCounts(); track entry.code) {
-            <option [value]="entry.code" [selected]="entry.code === issue()">
-              {{ entry.name }} ({{ entry.count }})
-            </option>
-          }
-        </select>
-      </label>
-      <p class="count" aria-live="polite">Showing {{ shown().length }}</p>
-    </div>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Device</th>
-            <th>Windows</th>
-            <th>Security checks</th>
-            <th>Last seen</th>
-            <th>Needs attention</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (d of shown(); track d.id) {
-            <tr>
-              <td>
-                <a [routerLink]="['/devices', d.id]">{{ d.computerName }}</a>
-                <small>{{ d.manufacturer }} {{ d.model }}</small>
-              </td>
-              <td>
-                {{ d.windows }}
-                <small>{{
-                  d.supportEnds ? 'Updates until ' + d.supportEnds : 'Support date unknown'
-                }}</small>
-              </td>
-              <td>
-                @if (d.baseline; as b) {
-                  {{ b.passed }} of {{ b.passed + b.failed + b.unknown }} passed
-                  @if (b.unknown) {
-                    <small>{{ b.unknown }} could not be read</small>
-                  }
-                } @else {
-                  <span class="muted">Never checked</span>
-                }
-              </td>
-              <td class="nowrap">{{ d.lastSeen | date: 'yyyy-MM-dd' }}</td>
-              <td>
-                @for (i of d.issues; track i.code) {
-                  <span
-                    class="issue"
-                    [class.serious]="
-                      i.code === 'WINDOWS_UNSUPPORTED' || i.code === 'BASELINE_FAILED'
-                    "
-                    >{{ i.text }}</span
-                  >
+    <header>
+      <h1>{{ needAttention() }} of {{ all.length }} computers need attention</h1>
+      <input
+        type="search"
+        aria-label="Find a computer"
+        placeholder="Find a computer"
+        [value]="search()"
+        (input)="search.set($any($event.target).value)"
+      />
+    </header>
+    <ul class="lines">
+      @for (line of lines(); track line.code) {
+        <li>
+          <button
+            type="button"
+            [class]="line.code"
+            [attr.aria-expanded]="line === open()"
+            (click)="choose(line)"
+          >
+            <b>{{ line.count }}</b>&ngsp;<span>{{ line.text }}</span>
+          </button>
+          @if (line === open()) {
+            <div class="panel" [class]="line.code">
+              <ul>
+                @for (d of line.devices; track d.id) {
+                  <li>
+                    <a [routerLink]="['/devices', d.id]">
+                      <strong [style.font-weight]="voice(d)">{{ d.computerName }}</strong>
+                      <span class="reason">{{ reason(d, line) }}</span>
+                      <span class="facts">
+                        {{ d.windows }}, last seen {{ d.lastSeen | date: 'yyyy-MM-dd'
+                        }}{{ checks(d) }}
+                      </span>
+                    </a>
+                  </li>
                 } @empty {
-                  <span class="muted">Nothing</span>
+                  <li class="empty">No computer matches “{{ search() }}”.</li>
                 }
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="5">No device matches. Clear the search or choose another problem.</td>
-            </tr>
+              </ul>
+            </div>
           }
-        </tbody>
-      </table>
-    </div>
+        </li>
+      }
+    </ul>
   }
 } @else {
-  <p>Loading devices…</p>
+  <p class="notice">Loading computers…</p>
 }

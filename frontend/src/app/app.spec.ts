@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { DeviceRow } from './device';
+import { DeviceRow, voice } from './device';
 import { DeviceDetailsPage } from './device-details/device-details';
 import { DeviceListPage } from './device-list/device-list';
 
@@ -39,30 +39,49 @@ describe('pages', () => {
   }
 
   const names = (page: HTMLElement) =>
-    [...page.querySelectorAll('tbody a')].map((a) => a.textContent);
+    [...page.querySelectorAll('.panel strong')].map((name) => name.textContent);
+  const lines = (page: HTMLElement) =>
+    [...page.querySelectorAll('button')].map((b) => b.textContent.trim());
 
-  it('counts devices that need attention, not problems', async () => {
-    const { page } = await list([device(1, 'A', ['LOW_DISK', 'NOT_SEEN']), device(2, 'B', [])]);
-    expect(page.querySelector('h1')?.textContent).toBe('1 of 2 devices need attention');
+  it('says each problem as a sentence, most urgent first', async () => {
+    const { page } = await list([
+      device(1, 'A', ['LOW_DISK', 'NOT_SEEN']),
+      device(2, 'B', ['LOW_DISK', 'WINDOWS_UNSUPPORTED']),
+      device(3, 'C', []),
+    ]);
+    expect(page.querySelector('h1')?.textContent).toBe('2 of 3 computers need attention');
+    expect(lines(page)).toEqual([
+      '1 gets no Windows updates',
+      '2 are nearly full',
+      '1 has gone quiet',
+      '1 is fine',
+      '3 in total',
+    ]);
+    expect(names(page)).toEqual(['B']);
   });
 
-  it('applies the search and the problem filter together', async () => {
+  it('applies the search and the chosen problem together', async () => {
     const { fixture, page } = await list([
       device(1, 'OTT-1', ['LOW_DISK']),
       device(2, 'OTT-2', []),
       device(3, 'TOR-1', ['LOW_DISK']),
     ]);
+    page.querySelector('button')!.click();
+    await fixture.whenStable();
+    expect(names(page)).toEqual(['OTT-1', 'TOR-1']);
+
     const search = page.querySelector('input')!;
     search.value = 'ott';
     search.dispatchEvent(new Event('input'));
     await fixture.whenStable();
-    expect(names(page)).toEqual(['OTT-1', 'OTT-2']);
-
-    const select = page.querySelector('select')!;
-    select.value = 'LOW_DISK';
-    select.dispatchEvent(new Event('change'));
-    await fixture.whenStable();
     expect(names(page)).toEqual(['OTT-1']);
+  });
+
+  it('draws a computer thinner the longer it is silent', () => {
+    const now = new Date('2026-12-30T12:00:00Z');
+    expect(voice('2026-12-30T12:00:00Z', now)).toBe(800);
+    expect(voice('2026-12-20T12:00:00Z', now)).toBe(670);
+    expect(voice('2026-01-01T12:00:00Z', now)).toBe(200);
   });
 
   it('says so when the back end cannot be reached', async () => {

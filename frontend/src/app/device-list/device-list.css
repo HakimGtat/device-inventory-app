@@ -1,0 +1,123 @@
+:host {
+  --left: 50vw;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+header {
+  position: relative;
+  width: var(--left);
+  padding: 2.25rem 2rem 1.75rem var(--edge);
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+input {
+  width: min(100%, 20rem);
+  padding: 0.5rem 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+}
+input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The sentences fill the left half. The open one takes on the colour of the right half. */
+.lines {
+  position: relative;
+  flex: 1;
+  padding-bottom: 2rem;
+}
+button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  width: var(--left);
+  padding: 0.16em 1rem 0.16em var(--edge);
+  font: inherit;
+  font-size: clamp(1.75rem, 3.35vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+button b {
+  min-width: 1.2em;
+  font-weight: inherit;
+}
+button:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+button[aria-expanded='true'] {
+  background: var(--tone);
+}
+button[aria-expanded='true'] span {
+  text-decoration: none;
+}
+
+.panel {
+  background: var(--tone);
+}
+.panel a {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.panel strong {
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.panel a:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.facts {
+  font-size: 1rem;
+}
+.reason {
+  font-weight: 600;
+}
+
+@media (min-width: 60.01rem) {
+  .panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-height: 100%;
+    width: calc(100% - var(--left));
+    padding: 0 var(--edge) 3rem;
+  }
+}
+@media (max-width: 60rem) {
+  :host {
+    --left: 100%;
+  }
+  button {
+    font-size: clamp(1.625rem, 7.4vw, 3rem);
+  }
+  .panel {
+    padding: 0.5rem var(--edge) 1.5rem;
+  }
+}
